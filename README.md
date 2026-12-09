@@ -12,23 +12,23 @@ Empirical research shows that bloated root instruction files hurt task success a
 |---|---|---|---|
 | **Constitution** | [CREED.md](CREED.md) | Always (summarized into repo `AGENTS.md`, <60 lines) | The 10 non-negotiable laws, Code-Wins Clause, and enforcement hierarchy |
 | **Foundations** | [FOUNDATIONS.md](FOUNDATIONS.md) | Humans & architects (never autoloaded) | The structural twins (Naval Watch × Monastic Scriptorium), Anti-Isomorphisms, and live research receipts |
-| **SOP Rituals** | [sop/](sop/) | **On demand** at the exact transition point | Short, prescriptive procedures + `## Why` scars |
+| **SOP Rituals** | Root `*.md` (becomes `sop/*.md` when mounted) | **On demand** at the exact transition point | Short, prescriptive procedures + `## Why` scars |
 | **Templates** | [templates/](templates/) | Copy on repo bootstrap | Drop-in `AGENTS.md`, `@AGENTS.md` Claude shim, `HANDOVERS.md`, epic tracker |
 | **Interlocks** | [hooks/](hooks/) | Installed via `git config core.hooksPath` | Deterministic steel guards (commit trailer enforcement, large-file & secret blocks) |
 
 ## SOP Index
 
-Reference a procedure at the start of the work it governs (`"follow sop/<name>.md"`):
+When mounted at `<project>/sop/`, reference a procedure at the start of the work it governs (`"follow sop/<name>.md"`):
 
 | SOP | Governs | Trigger Moment |
 |---|---|---|
-| [sop/authorization-and-spend.md](sop/authorization-and-spend.md) | Authority, spend caps, external egress, irreversible actions | Any `/goal`, paid API run, deploy, publish, or PII boundary |
-| [sop/branching-and-merging.md](sop/branching-and-merging.md) | Trunk-based dev, worktrees, shared-pipe isolation, agent handovers | Starting work, parallelizing agents, handing over, or merging |
-| [sop/commit-discipline.md](sop/commit-discipline.md) | Checkpointing, atomic commits, push cadence | Every coding/build task |
-| [sop/verification-and-review.md](sop/verification-and-review.md) | Exit codes > prose, Builder ≠ Reviewer, Fixture Honesty, Rule of One Mistake | Every PR, bugfix, test run, or review |
-| [sop/context-and-sessions.md](sop/context-and-sessions.md) | Context as RAM, defeating Context Rot, worker lifecycle, doc-gardening | Long sessions, multi-agent spawns, rule updates |
-| [sop/engineering-journal.md](sop/engineering-journal.md) | Reference Pages (`Last verified`) vs Append-Only Records, signed logs | Multi-session features, experiments, architectural decisions |
-| [sop/engineering-cleanup.md](sop/engineering-cleanup.md) | 4-Bucket Placement (`<2 MiB` Git), 5-Point Worktree Gate, safe pruning | Retiring worktrees or reclaiming disk space |
+| [authorization-and-spend.md](authorization-and-spend.md) | Authority, spend caps, external egress, irreversible actions | Any `/goal`, paid API run, deploy, publish, or PII boundary |
+| [branching-and-merging.md](branching-and-merging.md) | Trunk-based dev, worktrees, shared-pipe isolation, agent handovers | Starting work, parallelizing agents, handing over, or merging |
+| [commit-discipline.md](commit-discipline.md) | Checkpointing, atomic commits, push cadence | Every coding/build task |
+| [verification-and-review.md](verification-and-review.md) | Exit codes > prose, Builder ≠ Reviewer, Fixture Honesty, Rule of One Mistake | Every PR, bugfix, test run, or review |
+| [context-and-sessions.md](context-and-sessions.md) | Context as RAM, defeating Context Rot, worker lifecycle, doc-gardening | Long sessions, multi-agent spawns, rule updates |
+| [engineering-journal.md](engineering-journal.md) | Reference Pages (`Last verified`) vs Append-Only Records, signed logs | Multi-session features, experiments, architectural decisions |
+| [engineering-cleanup.md](engineering-cleanup.md) | 4-Bucket Placement (`<2 MiB` Git), 5-Point Worktree Gate, safe pruning | Retiring worktrees or reclaiming disk space |
 
 ## Mounting Into Any Project Repository
 
