@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+# Deterministic custody trailer check (sop/branching-and-merging.md).
+# Silent when valid; exits non-zero with exact fix instructions when missing.
+# Install per clone: git config core.hooksPath sop/hooks (or copy into .githooks/)
+
+set -eu
+
+MSG_FILE="${1:-}"
+[ -n "$MSG_FILE" ] && [ -f "$MSG_FILE" ] || exit 0
+
+# Exempt merge, revert, and fixup/squash commits (parents carry their own trailers)
+FIRST_LINE="$(head -n 1 "$MSG_FILE")"
+case "$FIRST_LINE" in
+  Merge\ *|Revert\ *|fixup!*) exit 0 ;;
+esac
+
+if grep -Eq '^(Co-Authored-By|Signed-off-by):[[:space:]]+.+' "$MSG_FILE"; then
+  exit 0
+fi
+
+cat >&2 <<'EOF'
+commit-msg hook: missing custody trailer.
+Add one of the following lines to the end of your commit message:
+  Co-Authored-By: <Agent> (<Model>) <agent@local.invalid>
+  Signed-off-by: <Your Name> <you@example.com>   (or run: git commit -s)
+Do not bypass with --no-verify.
+EOF
+exit 1

@@ -1,0 +1,42 @@
+#!/usr/bin/env sh
+# Fail-closed pre-commit guard (sop/commit-discipline.md & sop/engineering-cleanup.md).
+# Blocks staged secret files and files > 2 MiB. Silent when clean.
+
+set -eu
+
+MAX_BYTES=$((2 * 1024 * 1024))
+FAILED=0
+
+STAGED="$(git diff --cached --name-only --diff-filter=ACM)"
+[ -n "$STAGED" ] || exit 0
+
+OLD_IFS="$IFS"
+IFS='
+'
+for FILE in $STAGED; do
+  [ -f "$FILE" ] || continue
+  BASE="$(basename "$FILE")"
+
+  # 1. Block common secret/credential filenames (allow *.example / *.template)
+  case "$BASE" in
+    .env.example|.env.template|*.example|*.template) ;;
+    .env|.env.*|*.pem|*.key|id_rsa|id_ed25519|credentials.json|service-account*.json)
+      printf 'pre-commit-guard: blocked potential secret file: %s\n' "$FILE" >&2
+      FAILED=1
+      ;;
+  esac
+
+  # 2. Block files > 2 MiB (Bucket 1 Git hygiene rule)
+  SIZE="$(wc -c < "$FILE" | tr -d ' ')"
+  if [ "$SIZE" -gt "$MAX_BYTES" ]; then
+    printf 'pre-commit-guard: file exceeds 2 MiB (%s bytes): %s\n' "$SIZE" "$FILE" >&2
+    FAILED=1
+  fi
+done
+IFS="$OLD_IFS"
+
+if [ "$FAILED" -ne 0 ]; then
+  printf 'Fix staged files before committing. Do not bypass with --no-verify.\n' >&2
+  exit 1
+fi
+exit 0
