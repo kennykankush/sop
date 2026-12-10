@@ -14,7 +14,7 @@ Governs how changes are verified, how failures feed back into the harness, and h
 - An agent that authored a non-trivial change must not be the sole certifier of its own work.
 - For meaningful features, schema/security changes, or refactors, have a **fresh context or second model/reviewer** inspect the **actual git diff and test evidence** — never just the builder's prose summary.
 - **Evidence over prose in PRs:** reviewers (human or AI) should verify concrete artifacts: exact command outputs (`lint`, `typecheck`, `unit/db tests`), negative/adversarial test cases, and for UI changes, real rendered screenshots or browser checks — never an unbacked *"all tests pass"* claim.
-- **An AI reviewing an AI is a defect-finder, not accountability.** Humans hold final merge sign-off.
+- **An AI reviewing an AI is a defect-finder, not accountability.** Humans own final merge accountability (and even when a principal explicitly delegates PR merges for a run, very high-stakes merges still stop for human sign-off per `sop/authorization-and-spend.md`).
 
 ## 3. Honesty of status and fixtures
 

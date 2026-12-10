@@ -22,16 +22,31 @@ Only the human principal (or named repo owner) may approve:
 
 1. **Spend past threshold** or signing up for any paid service, subscription, or cloud tier.
 2. **Adding new dependencies** (npm/pnpm/pip/cargo/system packages) unless the repo's `AGENTS.md` explicitly grants auto-install permission. Prefer what is already installed.
-3. **Merging into `main`, cutting a release, or deploying to production / staging.**
+3. **Merging into `main`, cutting a release, or deploying to production / staging** — unless the principal explicitly delegates PR merges for the current session (see below).
 4. **Mutating hosted services:** hosted databases, auth providers, payment gateways, DNS, webhooks, or cloud IAM. Migrations reach hosted environments only through CI/CD pipelines, never ad-hoc dashboard edits.
 5. **External publication or egress:** creating public repositories, adding new git remotes, posting publicly, or sending internal source code, credentials, or **personal/customer data (PII)** to external services or third-party search/model APIs.
 6. **Security posture changes:** trusted certificates, firewall rules, SSH/API keys, OAuth scopes, or disabling safety hooks (`--no-verify`).
 7. **Deleting or overwriting unique work** that exists nowhere else (unpushed branches, uncommitted edits, unique research or recordings).
 8. **Scope and product strategy:** redefining v1, pricing, legal/compliance commitments, or signing off a release.
 
+## Delegated PR merges (and the high-stakes stop rule)
+
+When the human principal **explicitly instructs** the agent to merge PRs in the current session or `/goal` run (for example, *"merge as you go"*, *"merge all the way"*, or *"once checks pass, merge"*), the agent **may merge** each PR into `main` without pausing for a second approval **provided all mechanical gates pass**:
+
+1. Full local verification and all required CI / preview checks exit green.
+2. Independent review (`Builder ≠ Reviewer`) passes with **0 P0 / 0 P1** findings remaining.
+3. No unresolved conflicts, silent skips, or unverified mocks remain.
+
+**High-stakes exception — always stop and ask, even under delegated merge:**
+Stop before merging if the PR carries **very high irreversible blast radius**, including:
+- Destructive or irreversible schema/data migrations against a live production database with real user data (dropping tables/columns, rewriting live rows).
+- Live money-movement, billing-credential, webhook, or payout cutovers that immediately charge, refund, or settle real funds.
+- Auth, RBAC, RLS, or encryption boundary changes on live customer data where a flaw leaks cross-tenant PII or locks users out.
+- Public releases, breaking external API/contract changes, or irreversible infrastructure cutovers (DNS, auth provider migration, deleting live cloud resources).
+
 ## Authorization does not bleed across contexts
 
-Permission granted for one exact action in one session (for example, *"push this branch"* or *"run this paid search"*) does not extend to future sessions, other repositories, or broader destructive actions.
+Permission granted in one session (including delegated PR merges, *"push this branch"*, or *"run this paid search"*) applies **only to the explicit scope, repository, and session where it was granted** — it never carries over to future sessions, other repositories, or broader destructive actions.
 
 ## Record it
 

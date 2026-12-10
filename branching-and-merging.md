@@ -5,7 +5,7 @@ Governs branches, parallel `git worktree` isolation, merges, releases, and shift
 
 ## The model: Lean Trunk-Based Development
 
-- **`main`** = the single active trunk and release line. Protected: **no direct pushes, PR-only**, human-approved merge. Every commit on `main` must pass the repo's full verification command.
+- **`main`** = the single active trunk and release line. Protected: **no direct pushes, PR-only**, merged by a human (or by an agent under explicit session delegation per `sop/authorization-and-spend.md`). Every commit on `main` must pass the repo's full verification command.
 - **Short-lived work branches** = branched fresh from the current tip of `main` for one bounded task (`feat/<short-name>`, `fix/<short-name>`, `goal/<short-name>`, `docs/<short-name>`, `hotfix/<short-name>`).
 - **Releases are immutable tags**, not long-lived drift branches (`v1.0.0`, `v1.1.0`, `v1.1.1`). Use feature flags on `main` rather than keeping side branches alive for weeks.
 - **Never name branches after agents or models** (no `claude/*`, `codex/*`, `opus/*`). Name the branch for the **work**; track **who** did the work via commit trailers and the custody ledger below.
@@ -33,7 +33,7 @@ Governs branches, parallel `git worktree` isolation, merges, releases, and shift
 ## Merging and code review
 
 - Merge PRs with a visible **merge commit** (`--no-ff` or standard GitHub merge commit) or the repo's explicit merge policy; never force-push shared branches or rewrite shared history.
-- **Humans own `main`:** an agent may open a PR, address review feedback, and confirm CI is green, but a human approves and merges to `main` (unless the human explicitly instructs *"once checks pass, merge PR #N"* for that exact PR).
+- **Humans own `main`:** by default, an agent opens a PR, addresses review feedback, and confirms CI is green while a human approves and merges. If the principal **explicitly delegates merging** for the current session or `/goal` run (e.g. *"merge all the way"* or *"merge once checks pass"*), the agent may merge each PR once all checks and independent review (0 P0 / 0 P1) pass — **except for very high-stakes irreversible merges**, which always stop for explicit human sign-off (see `sop/authorization-and-spend.md`).
 - **An AI reviewing an AI is a check, not accountability.** Treat automated reviews as defect-finding passes; inspect real verification evidence (test output, diffs, live checks) before merging.
 
 ## Three-layer agent handovers and signatures
